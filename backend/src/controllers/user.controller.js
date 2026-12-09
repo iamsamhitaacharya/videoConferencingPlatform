@@ -20,7 +20,7 @@ const login = async(req, res) => {
         let token = crypto.randomBytes(16).toString('hex');
         user.token = token;
         await user.save();
-        res.status(httpStatus.OK).json({message: "Login Successful"});
+        res.status(httpStatus.OK).json({token: token});
     }catch(error){
         console.error("Error logging in : ", error.message);
         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({message: "Error logging in"});
