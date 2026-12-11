@@ -46,28 +46,33 @@ export const connectToSocket = (server) => {
 
         //Event 3: chat-message(In-Call Room Chat)
         socket.on("chat-message", (data, sender) => {
-            const [matchingRoom, found] = Object.entries(connections)
-                .reduce(([room, isFound], [roomKey, roomValue]) => {
-                    if (!isFound && roomValue.includes(socket.id)) {
-                        return [roomKey, true];
-                    }
-                    return [room, isFound];
-                }, ['', false]);
+            let matchingRoom = null;
 
-                // Once it finds matchingRoom, it saves the message in messages[matchingRoom] and loops through evry socket id 
-                // in that room to broadcast the message.
-                if(found === true){
-                    if(messages[matchingRoom]===undefined){
-                        messages[matchingRoom] =[]
-                    }
-                    messages[matchingRoom].push({"sender": sender, "data": data, "socket-id-sender":socket.id})
-                    console.log("message", matchingRoom, ":", sender, data)
-
-                    connections[matchingRoom].forEach((elem) => {
-                        io.to(elem).emit("chat-message", data, sender, socket.id)
-                    })
+            // Find which room this socket.id belongs to
+            for (const [roomKey, users] of Object.entries(connections)) {
+                if (users.includes(socket.id)) {
+                    matchingRoom = roomKey;
+                    break; // Stop searching once found
                 }
-            });
+            }
+
+            // Save to room history and broadcast to everyone in that room
+            if (matchingRoom) {
+                if (!messages[matchingRoom]) {
+                    messages[matchingRoom] = [];
+                }
+
+                messages[matchingRoom].push({
+                    sender: sender,
+                    data: data,
+                    "socket-id-sender": socket.id
+                });
+
+                for (const userSocketId of connections[matchingRoom]) {
+                    io.to(userSocketId).emit("chat-message", data, sender, socket.id);
+                }
+            }
+        });
 
             //Event 4: disconnect
             socket.on("disconnect", ()=>{
@@ -88,7 +93,34 @@ export const connectToSocket = (server) => {
                         }
                     }
                 }
-            })
+            });
+
+            //Another method for event-4:
+            //  socket.on("disconnect", () => {
+            //     const diffTime = Math.abs(timeOnline[socket.id] - new Date());
+            //     delete timeOnline[socket.id]; // Clean up timestamp memory too
+
+            //     for (const [roomKey, users] of Object.entries(connections)) {
+            //         const index = users.indexOf(socket.id);
+
+            //         if (index !== -1) {
+            //             // Remove the disconnected user from the room
+            //             users.splice(index, 1);
+
+            //             // Tell everyone remaining in the room that this user left
+            //             for (const remainingUserId of users) {
+            //                 io.to(remainingUserId).emit("user-left", socket.id);
+            //             }
+
+            //             // Delete the room if nobody is left
+            //             if (users.length === 0) {
+            //                 delete connections[roomKey];
+            //             }
+
+            //             break; // User can only be in one room, so exit the loop
+            //         }
+            //     }
+            // });
     
     });
 }
