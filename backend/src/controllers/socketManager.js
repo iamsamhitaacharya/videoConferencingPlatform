@@ -38,5 +38,34 @@ export const connectToSocket = (server) => {
                 io.to(socket.id).emit("chat-message", messages[path][a]["data"], messages[path][a]["sender"], messages[path][a]["socket-id-sender"])                
             }
         }
+
+        //Event 2: signal(The webRTC Handshake Post man)
+        socket.on("signal", (toId, message) => {
+            io.to(toId).emit("signal", socket.id, message);
+        })
+
+        //Event 3: chat-message(In-Call Room Chat)
+        const [matchingRoom, found] = Object.entries(connections)
+            .reduce(([room, isFound], [roomKey, roomValue]) => {
+                if (!isFound && roomValue.includes(socket.id)) {
+                    return [roomKey, true];
+                 }
+                return [room, isFound];
+            }, ['', false]);
+
+            // Once it finds matchingRoom, it saves the message in messages[matchingRoom] and loops through evry socket id 
+            // in that room to broadcast the message.
+            if(found === true){
+                if(messages[matchingRoom]===undefined){
+                    messages[matchingRoom] =[]
+                }
+                messages[matchingRoom].push({"sender": sender, "data": data, "socket-id-sender":socket.id})
+                console.log("message", matchingRoom, ":", sender, data)
+
+                connections[matchingRoom].forEach((elem) => {
+                    io.to(elem).emit("chat-message", data, sender, socket.id)
+                })
+            }
+    
     });
 }
