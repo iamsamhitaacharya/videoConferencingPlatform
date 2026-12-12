@@ -2,12 +2,18 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import userRoutes from "./routes/user.route.js";
+import cors from "cors";
+import {createServer} from "http";
+import { connectToSocket } from "./controllers/socketManager.js";
+
 
 dotenv.config();
 const app = express();
+const server = createServer(app);
+const io = connectToSocket(server);
 
 const port = 8000;
-
+app.use(cors());
 app.get("/home", (req, res) => {
     return res.json({ message: "Hello world!" });
 });
@@ -23,7 +29,7 @@ const start = async () => {
         const connectionDb = await mongoose.connect(process.env.MONGO_URI);
         console.log(`CONNECTED TO MONGODB: ${connectionDb.connection.host}`);
 
-        app.listen(port, () => {
+        server.listen(port, () => {
             console.log(`SERVER IS LISTENING ON PORT ${port}`);
         });
     } catch (error) {
