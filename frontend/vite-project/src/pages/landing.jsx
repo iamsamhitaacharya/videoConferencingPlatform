@@ -13,8 +13,13 @@ export default function landingPage(){
             </nav>
 
             <div className="landingMainContainer">
-            
-        </div>
+            <div>
+                <h1><span style={{color:"#FF9839"}}>Connect</span> with your loved ones, <br></br><span>anywhere</span></h1>
+                <p>Bridge every distance with a crystal clear video calls and instant chats</p>
+                <button>Get Started</button>
+            </div>
+            <div><img src="/mobile.png"/></div>
+            </div>
         </div>
 
 
