@@ -1,0 +1,23 @@
+.landingPageContainer {
+    width: 100vw;
+    height: 100vh;
+    background:url("./public/background.png");
+    background-repeat:no-repeat;
+    background-size:cover;
+    color: white;
+}
+
+.landingPageContainer nav{
+    display: flex;
+    justify-content: space-between;
+    padding-top:2rem;
+    padding-right:3rem;
+    padding-left:2rem;
+    font-size:16px;
+}
+
+.landingPageContainer nav .navList{
+    display: flex;
+    gap:2rem;
+    cursor: pointer;
+}
