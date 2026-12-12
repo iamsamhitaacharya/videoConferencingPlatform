@@ -10,14 +10,54 @@
 .landingPageContainer nav{
     display: flex;
     justify-content: space-between;
-    padding-top:2rem;
-    padding-right:3rem;
+    padding-top:3rem;
+    padding-right:2rem;
     padding-left:2rem;
-    font-size:16px;
+    font-size:20px;
 }
 
 .landingPageContainer nav .navList{
     display: flex;
-    gap:2rem;
+    gap:1.5rem;
     cursor: pointer;
+}
+.landingPageContainer nav .navList button{
+    font-size:1rem;
+    margin-top:-0.5rem;
+    line-height:1rem;
+    padding-inline:2.5rem;
+    background-color:#D97500;
+    border-radius:0.5rem;
+    color:#FFF;
+    border: black;
+}
+
+.landingMainContainer{
+    display: flex;
+    padding-top: 4rem;
+    gap:10rem;
+}
+.landingMainContainer > div:nth-child(1){
+    padding-top:5rem;
+    padding-left:2rem;
+}
+.landingMainContainer>div:nth-child(1) h1{
+    font-size:3rem;
+    padding-bottom:1rem;
+}
+.landingMainContainer img{
+    width:25rem;
+    height:25rem;
+}
+.landingMainContainer button{
+    margin-top:2rem;
+    font-size:1.4rem;
+    padding:0.5rem;
+    line-height:1.1rem;
+    padding-inline:0.8rem;
+    background-color:#D97500;
+    border-radius:0.5rem;
+    color:#FFF;
+    border:black;
+    cursor:pointer;
 }
