@@ -1,7 +1,7 @@
 .landingPageContainer {
     width: 100vw;
     height: 100vh;
-    background:url("./public/background.png");
+    background:url("/background.png");
     background-repeat:no-repeat;
     background-size:cover;
     color: white;
@@ -21,15 +21,19 @@
     gap:1.5rem;
     cursor: pointer;
 }
-.landingPageContainer nav .navList button{
-    font-size:1rem;
+.landingPageContainer nav .navList a{
+    text-decoration:none;
+    color:white;
+    font-size: 1.2rem;
+}
+.landingPageContainer nav .navList button{  
     margin-top:-0.5rem;
     line-height:1rem;
     padding-inline:2.5rem;
     background-color:#D97500;
     border-radius:0.5rem;
-    color:#FFF;
     border: black;
+    cursor:pointer;
 }
 
 .landingMainContainer{
@@ -60,4 +64,33 @@
     color:#FFF;
     border:black;
     cursor:pointer;
+}
+
+/*authentication page*/
+.authenticationContainer{
+    display:flex;
+}
+.imageContainer{
+    width:55vw;
+    height:100vh;
+    background:url("/background.png");
+    background-size:cover;
+}
+.formContainer {
+    flex: 1; /* Makes the right panel take up the remaining screen width */
+    padding-top: 3rem;
+    display: flex;
+    gap:1rem;
+    flex-direction: column;
+    align-items: center; /* Horizontally centers both .Avatar and .buttonGroup */
+}
+.buttonGroup{
+    display:flex;
+    gap:0.5rem;
+}
+.inputField{
+    width:90%;
+}
+.submitButton{
+    width:90%;
 }
