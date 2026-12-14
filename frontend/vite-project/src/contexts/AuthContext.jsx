@@ -1,6 +1,6 @@
 import axios from "axios";
 import { createContext } from "react";
-import useNavigate from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import { useState, useContext } from "react";
 
 export const AuthContext = createContext({});
@@ -14,14 +14,14 @@ export const AuthProvider = ({children}) => {
 
     const[userData, setUserData] = useState(authContext);
 
-    export const handleRegister = async (fullName, userName, password ) => {
+     const handleRegister = async (fullName, userName, password ) => {
         try{
-            request = await client.post("/register", {
+            let request = await client.post("/register", {
                 name:fullName,
                 username: userName,
                 password: password
             });
-            if (request.status === httpStatus.CREATED){
+            if (request.status === 201){
                 return request.data.message;
             }
         }catch(err){
@@ -29,14 +29,15 @@ export const AuthProvider = ({children}) => {
         }
     }
 
-    export const handleLogin = async(userName, password) => {
+     const handleLogin = async(userName, password) => {
         try{
-            request = await client.post("/login", {
+            let request = await client.post("/login", {
                 username:userName,
                 password:password
             });
-            if(request.status === httpStatus.OK){
+            if(request.status === 200){
                 localStorage.setItem("token", request.data.token);
+                router("/home");
             }
         }catch(err){
             throw err;
@@ -45,7 +46,7 @@ export const AuthProvider = ({children}) => {
 
     const router = useNavigate();
     const data={
-        userData, setUserData, handleRegister
+        userData, setUserData, handleRegister, handleLogin
     }
 
     return (
