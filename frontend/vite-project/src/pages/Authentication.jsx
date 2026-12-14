@@ -17,7 +17,13 @@ const purpleFieldSx = {
   },
 };
 export default function Authentication(){
+
     const [formState, setFormState] = useState(0);
+    const [fullName, setFullName] = useState("");
+    const [userName, setUserName] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState(0);
+
     return ( 
             <div className="authenticationContainer">
                 
@@ -44,19 +50,19 @@ export default function Authentication(){
 
                     {formState==1?<div className="inputField">
                         <TextField id="outlined-basic" name="fullname"
-                        label="Full Name" variant="outlined" 
+                        label="Full Name" variant="outlined" onChange={(e)=>setFullName(e.target.value)} 
                         required fullWidth sx={purpleFieldSx} />
                     </div>:""}
 
                     <div className="inputField">
                         <TextField id="outlined-basic" name="username"
-                        label="Username" variant="outlined" 
+                        label="Username" variant="outlined" onChange={(e)=>setUserName(e.target.value)}
                         required fullWidth sx={purpleFieldSx} />
                     </div>
 
                     <div className="inputField">
                         <TextField id="outlined-basic" name="password"
-                        label="Password" variant="outlined" 
+                        label="Password" variant="outlined" onChange={(e)=>setPassword(e.target.value)}
                         required fullWidth sx={purpleFieldSx} />
                     </div>
 
