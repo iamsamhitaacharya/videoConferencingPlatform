@@ -5,6 +5,10 @@ import { pink } from '@mui/material/colors';
 import Button from '@mui/material/Button';
 import { useState } from "react";
 import TextField from '@mui/material/TextField';
+import {useContext} from "react";
+import Alert from '@mui/material/Alert';
+import { AuthContext } from "../contexts/AuthContext.jsx";
+import Snackbar from '@mui/material/Snackbar';
                 
 const purpleFieldSx = {
   '& label.Mui-focused': {
@@ -19,11 +23,33 @@ const purpleFieldSx = {
 export default function Authentication(){
 
     const [formState, setFormState] = useState(0);
-    const [fullName, setFullName] = useState("");
-    const [userName, setUserName] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState(0);
+    const [fullName, setFullName] = useState();
+    const [userName, setUserName] = useState();
+    const [password, setPassword] = useState();
+    const [error, setError] = useState();
+    const [message, setMessage] = useState();
 
+    const {handleRegister, handleLogin} = useContext(AuthContext);
+
+    let handleAuth = async () => {
+        setError("");
+        try{
+            if(formState === 0){
+                let result = await handleLogin(userName, password);
+            }else if(formState === 1){
+                let result = await handleRegister(fullName, userName, password);
+                setMessage(result);
+                console.log(result);
+                setError("");
+                setFormState(0);
+                setPassword("");
+            }
+        }catch(err){
+            let message = err.response.data.message;
+            setError(message);
+            // setTimeout(() => setError(""), 2000); //to use only alert instead of snackbar
+        }
+    }
     return ( 
             <div className="authenticationContainer">
                 
@@ -49,26 +75,41 @@ export default function Authentication(){
                     </div>
 
                     {formState==1?<div className="inputField">
-                        <TextField id="outlined-basic" name="fullname"
+                        <TextField id="outlined-basic" name="fullname" value={fullName}
                         label="Full Name" variant="outlined" onChange={(e)=>setFullName(e.target.value)} 
                         required fullWidth sx={purpleFieldSx} />
                     </div>:""}
 
                     <div className="inputField">
-                        <TextField id="outlined-basic" name="username"
+                        <TextField  name="username" value={userName}
                         label="Username" variant="outlined" onChange={(e)=>setUserName(e.target.value)}
                         required fullWidth sx={purpleFieldSx} />
                     </div>
 
                     <div className="inputField">
-                        <TextField id="outlined-basic" name="password"
+                        <TextField  name="password" value={password}
                         label="Password" variant="outlined" onChange={(e)=>setPassword(e.target.value)}
                         required fullWidth sx={purpleFieldSx} />
                     </div>
 
+                     <Snackbar open={Boolean(error)}
+                         autoHideDuration={4000}
+                            onClose={() => setError("")}>
+                            <Alert severity="error" onClose={() => setError("")}>
+                                        {error}
+                            </Alert>
+                    </Snackbar>
+                    <Snackbar open={Boolean(message)}
+                         autoHideDuration={4000}
+                            onClose={() => setMessage("")}>
+                            <Alert severity="success" onClose={()=> setMessage("")}>
+                                        {message}
+                            </Alert>
+                    </Snackbar>
+
                     <div className="submitButton">
-                        <Button variant="contained" sx={{bgcolor:"#69399e"}} fullWidth>
-                            {formState===0?<p>SignIn</p>:<p>SignUp</p>}</Button>
+                        <Button variant="contained" sx={{bgcolor:"#69399e"}} fullWidth onClick={handleAuth}>
+                            {formState===0?<p>Login</p>:<p>Register</p>}</Button>
                     </div>
                      
                 </div>
