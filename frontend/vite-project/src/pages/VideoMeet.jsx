@@ -85,7 +85,81 @@ export default function VideoMeet(){
         getPermissions();
     }, []);
 
+    let getUserMediaSuccess = (stream) => {
+        try{
+            window.localStream.getTracks().forEach(track => track.stop())
+        }catch(err){
+            console.log(err);
+        }
+        window.localStream = stream ;
+        localVideoRef.current.srcObject = stream;
+        for(let id in connections){
+            if(id === socketIdRef.current) continue;
+            connections[id].addStream(window.localStream);
+            connections[id].createOffer().then((description) => {
+                console.log(description)
+                connections[id].setLocalDescription(description)
+                .then(()=> {
+                    socketRef.current.emit("signal", id, JSON.stringify({"sdp": connections[id].localDescription}))
+                })
+                .catch(err => console.log(err))
+            })
+        }
+        stream.getTracks().forEach(track => track.onended = () => {
+            setVideo(false);
+            setAudio(false);
 
+            try {
+                let tracks = localVideoRef.current.srcObject.getTracks()
+                tracks.forEach(track => track.stop())
+            } catch (e) { console.log(e) }
+
+            let blackSilence = (...args) => new MediaStream([black(...args), silence()])
+            window.localStream = blackSilence()
+            localVideoRef.current.srcObject = window.localStream
+
+            for (let id in connections) {
+                connections[id].addStream(window.localStream)
+
+                connections[id].createOffer().then((description) => {
+                    connections[id].setLocalDescription(description)
+                        .then(() => {
+                            socketRef.current.emit('signal', id, JSON.stringify({ 'sdp': connections[id].localDescription }))
+                        })
+                        .catch(e => console.log(e))
+                })
+            }
+        })
+    }
+
+    
+
+    let getUserMedia = () => {
+        if((video && videoAvailable ) || (audio && audioAvailable)){
+            navigator.mediaDevices.getUserMedia({video: video, audio:audio})
+            .then(getUserMediaSuccess)
+            .then((stream)=>{})
+            .catch((e)=>console.log(e))
+        }else{
+            try{
+                let tracks = localVideoRef.current.srcObject.getTracks();
+                tracks.forEach(tracks=> tracks.stop())
+            }catch(e){ }
+        }
+    }
+    useEffect(()=>{
+        if(video!==undefined && audio !== undefined){
+            getUserMedia();
+        }
+    }, [audio, video]);
+
+    let getMedia = () => {
+        setVideo(videoAvailable);
+        setAudio(audioAvailable);
+        connectToSocketServer();
+    };
+
+    
     let connect = () => {
         setAskForUsername(false);
         getMedia();
