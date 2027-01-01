@@ -75,52 +75,52 @@ export const connectToSocket = (server) => {
         });
 
             //Event 4: disconnect
-            socket.on("disconnect", ()=>{
-                var diffTime = Math.abs(timeOnline[socket.id]- new Date());
-                var key;
-                for(const [room, persons] of JSON.parse(JSON.stringify(Object.entries(connections)))){
-                    for(let a=0; a<persons.length; a++){
-                        if(persons[a] === socket.id){
-                            key =room;
-                            for (let a = 0; a < connections[key].length; ++a) {
-                                io.to(connections[key][a]).emit('user-left', socket.id)
-                            }
-                            var index = connections[key].indexOf(socket.id)
-                            connections[key].splice(index, 1)
-                            if (connections[key].length === 0) {
-                                delete connections[key]
-                            }
-                        }
-                    }
-                }
-            });
-
-            //Another method for event-4:
-            //  socket.on("disconnect", () => {
-            //     const diffTime = Math.abs(timeOnline[socket.id] - new Date());
-            //     delete timeOnline[socket.id]; // Clean up timestamp memory too
-
-            //     for (const [roomKey, users] of Object.entries(connections)) {
-            //         const index = users.indexOf(socket.id);
-
-            //         if (index !== -1) {
-            //             // Remove the disconnected user from the room
-            //             users.splice(index, 1);
-
-            //             // Tell everyone remaining in the room that this user left
-            //             for (const remainingUserId of users) {
-            //                 io.to(remainingUserId).emit("user-left", socket.id);
+            // socket.on("disconnect", ()=>{
+            //     var diffTime = Math.abs(timeOnline[socket.id]- new Date());
+            //     var key;
+            //     for(const [room, persons] of JSON.parse(JSON.stringify(Object.entries(connections)))){
+            //         for(let a=0; a<persons.length; a++){
+            //             if(persons[a] === socket.id){
+            //                 key =room;
+            //                 for (let a = 0; a < connections[key].length; ++a) {
+            //                     io.to(connections[key][a]).emit('user-left', socket.id)
+            //                 }
+            //                 var index = connections[key].indexOf(socket.id)
+            //                 connections[key].splice(index, 1)
+            //                 if (connections[key].length === 0) {
+            //                     delete connections[key]
+            //                 }
             //             }
-
-            //             // Delete the room if nobody is left
-            //             if (users.length === 0) {
-            //                 delete connections[roomKey];
-            //             }
-
-            //             break; // User can only be in one room, so exit the loop
             //         }
             //     }
             // });
+
+            //Another method for event-4:
+             socket.on("disconnect", () => {
+                const diffTime = Math.abs(timeOnline[socket.id] - new Date());
+                delete timeOnline[socket.id]; // Clean up timestamp memory too
+
+                for (const [roomKey, users] of Object.entries(connections)) {
+                    const index = users.indexOf(socket.id);
+
+                    if (index !== -1) {
+                        // Remove the disconnected user from the room
+                        users.splice(index, 1);
+
+                        // Tell everyone remaining in the room that this user left
+                        for (const remainingUserId of users) {
+                            io.to(remainingUserId).emit("user-left", socket.id);
+                        }
+
+                        // Delete the room if nobody is left
+                        if (users.length === 0) {
+                            delete connections[roomKey];
+                        }
+
+                        break; // User can only be in one room, so exit the loop
+                    }
+                }
+            });
     
     });
 }
