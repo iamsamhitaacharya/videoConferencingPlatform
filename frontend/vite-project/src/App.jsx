@@ -4,6 +4,7 @@ import LandingPage from "./pages/Landing.jsx";
 import AuthenticationPage from "./pages/Authentication.jsx";
 import {AuthProvider} from "./contexts/AuthContext.jsx";
 import VideoMeet from "./pages/VideoMeet.jsx";
+import Home from "./pages/Home.jsx";
 
 
 export default function App(){
@@ -14,6 +15,7 @@ export default function App(){
                     <Routes>
                         <Route path = "/" element = {<LandingPage/>}/>
                         <Route path = "/auth" element = {<AuthenticationPage/>}/>
+                        <Route path="/home" element = {<Home/>}/>
                         <Route path="/:url" element={<VideoMeet/>}/>
                     </Routes>
                 </AuthProvider>
