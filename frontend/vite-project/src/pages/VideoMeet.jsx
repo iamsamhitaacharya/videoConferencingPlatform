@@ -34,7 +34,7 @@ export default function VideoMeet(){
 
     const [videoAvailable, setVideoAvailable] = useState(true);
     const [audioAvailable, setAudioAvailable] = useState(true);
-    const [video, setVideo] = useState();
+    const [video, setVideo] = useState([]);
     const [audio, setAudio] = useState();
     const [screen, setScreen] = useState();
     const [showModal, setShowModal] = useState();
