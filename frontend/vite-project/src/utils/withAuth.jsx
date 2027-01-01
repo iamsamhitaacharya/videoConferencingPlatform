@@ -20,3 +20,4 @@ const withAuth = (WrappedComponent ) => {
     }
     return AuthComponent;
 }
+export default withAuth;
