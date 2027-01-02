@@ -12,7 +12,7 @@ const app = express();
 const server = createServer(app);
 const io = connectToSocket(server);
 
-const port = 8000;
+const port = process.env.PORT || 8000;
 app.use(cors());
 app.get("/home", (req, res) => {
     return res.json({ message: "Hello world!" });
