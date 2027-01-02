@@ -23,9 +23,9 @@ const purpleFieldSx = {
 export default function Authentication(){
 
     const [formState, setFormState] = useState(0);
-    const [fullName, setFullName] = useState();
-    const [userName, setUserName] = useState();
-    const [password, setPassword] = useState();
+    const [fullName, setFullName] = useState("");
+    const [userName, setUserName] = useState("");
+    const [password, setPassword] = useState("");
     const [error, setError] = useState();
     const [message, setMessage] = useState();
 
